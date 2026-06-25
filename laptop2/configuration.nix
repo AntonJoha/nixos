@@ -5,13 +5,11 @@
 { config, pkgs, ... }:
 
 {
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "python-2.7.18.7"
-  ];
+  nixpkgs.config.permittedInsecurePackages = [ "python-2.7.18.7" ];
 
   imports =
-    [ # Include the results of the hardware scan.
+    [
+      # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../nixos/nvim.nix
       ../nixos/apps.nix
@@ -26,18 +24,17 @@
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
   networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  # networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
-networking.wireless.enable = false;  # Enables wireless support via wpa_supplicant.
-networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
-networking.wireless.userControlled.enable = true;
-networking.wireless.userControlled.group = "network";
-hardware.bluetooth.enable = true;
-services.blueman.enable = true;
+  networking.wireless.enable = false; # Enables wireless support via wpa_supplicant.
+  networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
+  networking.wireless.userControlled.enable = true;
+  networking.wireless.userControlled.group = "network";
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
@@ -61,7 +58,7 @@ services.blueman.enable = true;
   services.xserver = {
     xkb.layout = "se";
     xkb.variant = "";
-    videoDrivers = [ "amdgpu"];
+    videoDrivers = [ "amdgpu" ];
   };
 
   # Configure console keymap
@@ -72,7 +69,7 @@ services.blueman.enable = true;
     isNormalUser = true;
     description = "kentagent";
     extraGroups = [ "networkmanager" "wheel" "docker" "netdev" "network" ];
-    packages = with pkgs; [];
+    packages = with pkgs; [ ];
   };
 
   # Allow unfree packages
@@ -81,38 +78,31 @@ services.blueman.enable = true;
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-   # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-git
-firefox
-nginx
-  #  wget
+    # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    git
+    firefox
+    nginx
+    #  wget
   ];
 
   # Enable the X11 windowing system.
   services.xserver = {
-	enable = true;
-	libinput.enable = true;
-	desktopManager = {
-		xterm.enable = false;
-	};
+    enable = true;
+    libinput.enable = true;
+    desktopManager.xterm.enable = false;
+    displayManager.defaultSession = "none+i3";
+    windowManager.i3 = {
+      enable = true;
+      extraPackages = with pkgs; [
+        dmenu
+        i3status
+        i3lock
+        i3blocks
+      ];
+    };
+  };
 
-	displayManager = {
-		defaultSession = "none+i3";
-	};
-
-	windowManager.i3 = {
-		enable = true;
-		extraPackages = with pkgs; [
-			dmenu
-			i3status
-			i3lock
-			i3blocks
-		];
-	};
-
-};
-
-programs.light.enable = true;
+  programs.light.enable = true;
 
   sound.enable = true;
 
@@ -123,22 +113,22 @@ programs.light.enable = true;
   };
 
   services.nginx.appendConfig = ''
-  stream {
-    server {
-      listen 4200;
-      proxy_pass 192.168.49.2:32005;
+    stream {
+      server {
+        listen 4200;
+        proxy_pass 192.168.49.2:32005;
+      }
+      server {
+        listen 7000;
+        proxy_pass 192.168.49.2:32000;
+      }
+      server {
+        listen 7001;
+        proxy_pass 192.168.49.2:32001;
+      }
     }
-    server {
-      listen 7000;
-      proxy_pass 192.168.49.2:32000;
-    }
-    server {
-      listen 7001;
-      proxy_pass 192.168.49.2:32001;
-    }
-  }
   '';
-services.nginx.enable = true;
+  services.nginx.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -154,7 +144,7 @@ services.nginx.enable = true;
   # services.openssh.enable = true;
 
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 4200 7000 7001];
+  networking.firewall.allowedTCPPorts = [ 4200 7000 7001 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
@@ -166,5 +156,4 @@ services.nginx.enable = true;
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "22.11"; # Did you read the comment?
-
 }

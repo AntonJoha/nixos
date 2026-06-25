@@ -6,7 +6,8 @@
 
 {
   imports =
-    [ # Include the results of the hardware scan.
+    [
+      # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../nixos/nvim.nix
       ../nixos/apps.nix
@@ -23,10 +24,9 @@
   boot.supportedFilesystems = [ "ntfs" ];
 
   networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  # networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
@@ -36,40 +36,31 @@
   time.timeZone = "Europe/Amsterdam";
 
   # Select internationalisation properties.
+  i18n.defaultLocale = "sv_SE.UTF-8";
 
-i18n.defaultLocale = "sv_SE.UTF-8";
-
-#console.font = "Lat2-Terminus16";
-#console.keyMap = "sv-latin1";
+  #console.font = "Lat2-Terminus16";
+  #console.keyMap = "sv-latin1";
 
   # Enable the X11 windowing system.
   services.xserver = {
-	enable = true;
-
-	desktopManager = {
-		xterm.enable = false;
-	};
-
-	displayManager = {
-		defaultSession = "none+i3";
-	};
-
-	windowManager.i3 = {
-		enable = true;
-		extraPackages = with pkgs; [
-			dmenu
-			i3status
-			i3lock
-			i3blocks
-		];
-	};
-
-	layout = "se";
-	xkbOptions = "eurosign:e";
-};
+    enable = true;
+    desktopManager.xterm.enable = false;
+    displayManager.defaultSession = "none+i3";
+    windowManager.i3 = {
+      enable = true;
+      extraPackages = with pkgs; [
+        dmenu
+        i3status
+        i3lock
+        i3blocks
+      ];
+    };
+    layout = "se";
+    xkbOptions = "eurosign:e";
+  };
 
   # Configure keymap in X11
-#services.xserver.layout = "sv-latin1";
+  #services.xserver.layout = "sv-latin1";
   # services.xserver.xkbOptions = {
   #   "eurosign:e";
   #   "caps:escape" # map caps to escape.
@@ -83,29 +74,29 @@ i18n.defaultLocale = "sv_SE.UTF-8";
   hardware.pulseaudio.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).
-services.xserver.libinput.enable = true;
+  services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
- users.users.kentagent = {
-   isNormalUser = true;
-   extraGroups = [ "wheel" "docker" "netdev" "vboxusers" ]; # Enable ‘sudo’ for the user.
-   packages = with pkgs; [
-     firefox
+  users.users.kentagent = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "docker" "netdev" "vboxusers" ]; # Enable ‘sudo’ for the user.
+    packages = with pkgs; [
+      firefox
     ];
     initialPassword = "pass";
- };
- users.users.elsa = {
-   isNormalUser = true;
-   packages = with pkgs; [
-     firefox
+  };
+  users.users.elsa = {
+    isNormalUser = true;
+    packages = with pkgs; [
+      firefox
     ];
     initialPassword = "pass";
- };
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
-programs.light.enable = true;
+  programs.light.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -124,7 +115,7 @@ programs.light.enable = true;
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
-networking.firewall.enable = false;
+  networking.firewall.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
@@ -138,5 +129,4 @@ networking.firewall.enable = false;
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "22.05"; # Did you read the comment?
-
 }

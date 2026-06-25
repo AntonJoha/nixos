@@ -11,7 +11,7 @@
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.rtl8821ce];
+  boot.extraModulePackages = [ config.boot.kernelPackages.rtl8821ce ];
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/7c72582e-6f61-4251-aa79-dcccaf71c969";

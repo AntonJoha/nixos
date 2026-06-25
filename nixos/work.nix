@@ -1,19 +1,14 @@
 { pkgs, inputs, lib, ... }:
 {
-
  environment.systemPackages = with pkgs; [
-   
    docker
-
  ];
 
-virtualisation.docker.enable = true;
+ virtualisation.docker.enable = true;
 
+ networking.firewall.allowedUDPPorts = [ 51820 ];
+ networking.wg-quick.interfaces.wg0.configFile = "/home/kentagent/.config/wireguard/config";
 
-networking.firewall.allowedUDPPorts = [ 51820 ];
-networking.wg-quick.interfaces.wg0.configFile = "/home/kentagent/.config/wireguard/config";
-
-networking.networkmanager.dns = "systemd-resolved";
-services.resolved.enable = true;
-
+ networking.networkmanager.dns = "systemd-resolved";
+ services.resolved.enable = true;
 }
