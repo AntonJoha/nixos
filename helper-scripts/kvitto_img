@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+convert "$1" /tmp/kvittofil.png
+
+scp "/tmp/kvittofil.png" "pi@ssh.antonlinder.xyz:/tmp/kvittofil.png"
+ssh pi@ssh.antonlinder.xyz "kvitto -i /tmp/kvittofil.png"

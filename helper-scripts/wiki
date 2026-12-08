@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-cd ~/vimwiki
+cd ~/vimwiki || exit
 git pull
 
 vim -c VimwikiIndex

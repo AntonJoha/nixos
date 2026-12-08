@@ -18,20 +18,18 @@
       ../nixos/python.nix
       ../nixos/cronjob.nix
       ../nixos/work.nix
-     ../nixos/rust.nix
+      ../nixos/rust.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-networking.hostName = "nixos"; # Define your hostname.
-  # Pick only one of the below networking options.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
-hardware.bluetooth.enable = true;
-services.blueman.enable = true;
-systemd.services.systemd-udevd.restartIfChanged = false;
+  networking.hostName = "nixos"; # Define your hostname.
+  networking.networkmanager.enable = true;
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+  systemd.services.systemd-udevd.restartIfChanged = false;
 
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
@@ -54,75 +52,57 @@ systemd.services.systemd-udevd.restartIfChanged = false;
   console.keyMap = "sv-latin1";
 
   nixpkgs.config.allowBroken = true;
-   services.pipewire = {
-     enable = true;
-     pulse.enable = true;
-   };
+
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
 
   hardware.enableAllFirmware = true;
 
-  services.pulseaudio = {
-    enable = false;
-    extraModules = [ ];
-    package = pkgs.pulseaudioFull;
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.kentagent = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "audio" "networkmanager" "docker" "netdev" ]; # Enable ‘sudo’ for the user.
+    packages = with pkgs; [
+      firefox
+      tree
+      brightnessctl
+      rmview
+      git
+    ];
   };
 
-services.pulseaudio.extraConfig = ''
-  load-module module-alsa-sink device=hw:0,0 channels=4
-  load-module module-alsa-source device=hw:0,7 channels=4
-  '';
+  environment.systemPackages = with pkgs; [
+    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+  ];
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
- users.users.kentagent = {
-     isNormalUser = true;
-     extraGroups = [ "wheel" "audio" "networkmanager" "docker" "netdev" "network" ]; # Enable ‘sudo’ for the user.
-     packages = with pkgs; [
-       firefox
-       tree
-       brightnessctl
-       rmview
-git
-     ];
-   };
-
-   environment.systemPackages = with pkgs; [
-     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
-   ];
-
-    services.displayManager = {
-      defaultSession = "none+i3";
-    };
+  services.displayManager.defaultSession = "none+i3";
 
   services.xserver = {
     enable = true;
 
-xkb.layout = "se";
+    xkb.layout = "se";
     xkb.variant = "";
+
     desktopManager = {
       xterm.enable = false;
     };
 
     windowManager.i3 = {
-
-   enable = true;
-        extraPackages = with pkgs; [
-            dmenu
-            i3status
-            i3lock
-            i3blocks
-        ];
+      enable = true;
+      extraPackages = with pkgs; [
+        dmenu
+        i3status
+        i3lock
+        i3blocks
+      ];
     };
-
   };
 
-  services = {
-	libinput.enable = true;
-};
+  services.libinput.enable = true;
 
-   system.stateVersion = "24.05"; # Did you read the comment?
+  system.stateVersion = "24.05"; # Did you read the comment?
 
 }

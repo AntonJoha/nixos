@@ -1,37 +1,37 @@
 { pkgs, inputs, lib, ... }:
 {
 
-nixpkgs.config = {
-	allowUnfree = true;
-};
+  nixpkgs.config = {
+    allowUnfree = true;
+  };
 
- environment.systemPackages = with pkgs; [
-   nodejs
-   pylint
-   ffmpeg
-   google-chrome
+  environment.systemPackages = with pkgs; [
+    nodejs
+    pylint
+    ffmpeg
+    google-chrome
     zathura
     wget
     file
-	alacritty
-	git
+    alacritty
+    git
     git-xet
-	mpv
-	feh
-	texlive.combined.scheme-full
-	gcc
-	pkgs.man-pages
-	pkgs.man-pages-posix
-	nmap
-	htop
-	iwd
-	gnumake
-	dunst
-	python3
-	zip
-	unzip
-	bintools-unwrapped
-	virtualbox
+    mpv
+    feh
+    texlive.combined.scheme-full
+    gcc
+    man-pages
+    man-pages-posix
+    nmap
+    htop
+    iwd
+    gnumake
+    dunst
+    python3
+    zip
+    unzip
+    bintools-unwrapped
+    virtualbox
     inetutils
     unrar
     imagemagick
@@ -46,7 +46,6 @@ nixpkgs.config = {
     steam-run
     prismlauncher
 
-    
     zoom-us
     edwood
     xdg-utils
@@ -65,16 +64,12 @@ nixpkgs.config = {
 
     scrcpy
 
-    
-
     gimp
 
     restream
-    
 
     whatsapp-electron
-    (vale.withStyles (s: [ s.alex s.google s.write-good s.proselint]))
-
+    (vale.withStyles (s: [ s.alex s.google s.write-good s.proselint ]))
 
     manim
 
@@ -82,21 +77,21 @@ nixpkgs.config = {
 
     git-lfs
     claude-code
- ];
+  ];
 
-services.pcscd.enable = true;
-documentation.dev.enable = true;
+  services.pcscd.enable = true;
+  documentation.dev.enable = true;
 
-programs.steam = {
-  enable = true;
-  remotePlay.openFirewall = false; # Open ports in the firewall for Steam Remote Play
-  dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-};
-hardware.graphics.enable32Bit = true; # Enables support for 32bit libs that steam uses
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = false; # Open ports in the firewall for Steam Remote Play
+    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+  };
+  hardware.graphics.enable32Bit = true; # Enables support for 32bit libs that steam uses
 
-environment.etc."dict.conf".text = "server dict.org";
+  environment.etc."dict.conf".text = "server dict.org";
 
-   virtualisation.virtualbox.host.enable = true;
-   users.extraGroups.vboxusers.members = [ "kentagent" ];
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "kentagent" ];
 
 }

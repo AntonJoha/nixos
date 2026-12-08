@@ -26,18 +26,12 @@
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
   networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-networking.wireless.enable = false;  # Enables wireless support via wpa_supplicant.
-networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
-networking.wireless.userControlled.enable = true;
-networking.wireless.userControlled.group = "network";
-hardware.bluetooth.enable = true;
-services.blueman.enable = true;
+  # NetworkManager also manages wireless (it sets networking.wireless.enable
+  # itself); don't set networking.wireless.* here or it conflicts.
+  networking.networkmanager.enable = true;
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
@@ -57,13 +51,6 @@ services.blueman.enable = true;
     LC_TIME = "sv_SE.UTF-8";
   };
 
-  # Configure keymap in X11
-  services.xserver = {
-    xkb.layout = "se";
-    xkb.variant = "";
-    videoDrivers = [ "amdgpu"];
-  };
-
   # Configure console keymap
   console.keyMap = "sv-latin1";
 
@@ -71,8 +58,8 @@ services.blueman.enable = true;
   users.users.kentagent = {
     isNormalUser = true;
     description = "kentagent";
-    extraGroups = [ "networkmanager" "wheel" "docker" "netdev" "network" ];
-    packages = with pkgs; [];
+    extraGroups = [ "networkmanager" "wheel" "docker" "netdev" ];
+    packages = with pkgs; [ ];
   };
 
   # Allow unfree packages
@@ -81,83 +68,60 @@ services.blueman.enable = true;
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-   # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-git
-firefox
-nginx
-  #  wget
+    firefox
+    nginx
   ];
 
   # Enable the X11 windowing system.
   services.xserver = {
-	enable = true;
-	libinput.enable = true;
-	desktopManager = {
-		xterm.enable = false;
-	};
-
-	displayManager = {
-		defaultSession = "none+i3";
-	};
-
-	windowManager.i3 = {
-		enable = true;
-		extraPackages = with pkgs; [
-			dmenu
-			i3status
-			i3lock
-			i3blocks
-		];
-	};
-
-};
-
-programs.light.enable = true;
-
-  sound.enable = true;
-
-  hardware.pulseaudio = {
     enable = true;
-    extraModules = [ ];
-    package = pkgs.pulseaudioFull;
+    videoDrivers = [ "amdgpu" ];
+
+    xkb.layout = "se";
+    xkb.variant = "";
+
+    desktopManager = {
+      xterm.enable = false;
+    };
+
+    windowManager.i3 = {
+      enable = true;
+      extraPackages = with pkgs; [
+        dmenu
+        i3status
+        i3lock
+        i3blocks
+      ];
+    };
   };
 
+  services.libinput.enable = true;
+
+  services.displayManager.defaultSession = "none+i3";
+
+  # PipeWire (with PulseAudio emulation) is enabled by default once
+  # services.xserver.enable is set; nothing further to configure here.
+
+  services.nginx.enable = true;
   services.nginx.appendConfig = ''
-  stream {
-    server {
-      listen 4200;
-      proxy_pass 192.168.49.2:32005;
+    stream {
+      server {
+        listen 4200;
+        proxy_pass 192.168.49.2:32005;
+      }
+      server {
+        listen 7000;
+        proxy_pass 192.168.49.2:32000;
+      }
+      server {
+        listen 7001;
+        proxy_pass 192.168.49.2:32001;
+      }
     }
-    server {
-      listen 7000;
-      proxy_pass 192.168.49.2:32000;
-    }
-    server {
-      listen 7001;
-      proxy_pass 192.168.49.2:32001;
-    }
-  }
   '';
-services.nginx.enable = true;
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
 
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 4200 7000 7001];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  networking.firewall.allowedTCPPorts = [ 4200 7000 7001 ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

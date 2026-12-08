@@ -101,7 +101,7 @@ if [ "${delete_remote}" = true ]; then
     echo "Deleting remote copilot branches from ${remote_name}:"
     printf '%s\n' "${remote_branches_to_delete[@]}"
     for remote_branch in "${remote_branches_to_delete[@]}"; do
-      branch_name="${remote_branch#${remote_name}/}"
+      branch_name="${remote_branch#"${remote_name}"/}"
       if ! git push "${remote_name}" --delete "${branch_name}"; then
         deletion_failed=true
       fi

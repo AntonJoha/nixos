@@ -7,5 +7,5 @@ text = r.text
 text = text.split('<url>')[1]
 text = text.split('</url>')[0]
 
-url = 'www.bing.com' + text
+url = 'https://www.bing.com' + text
 print(url)

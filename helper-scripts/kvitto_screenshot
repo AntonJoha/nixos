@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 time=/tmp/$(date +%F.%T).png
-import -silent $time
+import -silent "$time"
 
 if [[ -f "$time" ]]; then
   rotation_needed="$(identify -format '%[fx:w>h]' "$time" 2>/dev/null || true)"
@@ -9,7 +9,5 @@ if [[ -f "$time" ]]; then
   fi
 fi
 
-#/home/kentagent/.cargo/bin/kvitto -i $time -o /tmp/kvitto
-#echo "HELLO"
 scp "$time" "pi@ssh.antonlinder.xyz:/tmp/kvittofil.png"
 ssh pi@ssh.antonlinder.xyz "kvitto -i /tmp/kvittofil.png"
