@@ -15,6 +15,7 @@ nixpkgs.config = {
     file
 	alacritty
 	git
+    git-xet
 	mpv
 	feh
 	texlive.combined.scheme-full
@@ -34,8 +35,10 @@ nixpkgs.config = {
     inetutils
     unrar
     imagemagick
+
     gnupg
     pinentry-qt
+
     dict
     libnotify
     networkmanagerapplet
@@ -76,6 +79,9 @@ nixpkgs.config = {
     manim
 
     github-copilot-cli
+
+    git-lfs
+    claude-code
  ];
 
 services.pcscd.enable = true;

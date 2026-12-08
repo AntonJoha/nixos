@@ -77,11 +77,15 @@ nixpkgs.overlays = [
 
           let g:airline#extensions#coc#enabled = 1
 
+          
           let g:neoformat_enabled_python = ['autopep8']
-          call coc#config('python.analysis.typeCheckingMode', 'off')
-          call coc#config('python.analysis.inlayHints.variableTypes', v:false)
-          call coc#config('python.analysis.inlayHints.functionReturnTypes', v:false)
-          call coc#config('python.analysis.inlayHints.callArgumentNames', v:false)
+
+          let g:coc_user_config = {
+          \ 'python.analysis.inlayHints.variableTypes': v:false,
+          \ 'python.analysis.inlayHints.functionReturnTypes': v:false,
+          \ 'python.analysis.inlayHints.callArgumentNames': v:false,
+          \ 'python.analysis.inlayHints.pytestParameters': v:false
+          \ }
 
           " Enable tab to space conversion
           let g:neoformat_basic_format_retab = 1
@@ -91,7 +95,7 @@ nixpkgs.overlays = [
 
 
           " Tagbar
-          autocmd VimEnter * nested :call tagbar#autoopen(1)
+          autocmd VimEnter * nested :call tagbar#autoopen(0)
           autocmd FileType * nested :call tagbar#autoopen(0)
 
           let g:rustfmt_autosave = 1

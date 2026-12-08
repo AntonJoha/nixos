@@ -19,7 +19,6 @@
       pyqt5
       pytest
       seaborn
-      gymnasium
       pygame
       pybox2d
       pylint
@@ -27,12 +26,14 @@
       bsuite
       torchvision
       (opencv4.override { enableGtk3 = true; })
-      smolagents
       h5py
 
       playwright
 
       beautifulsoup4
+
+      transformers
+      datasets
 
     ]))
   ];
